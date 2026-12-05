@@ -1,47 +1,6 @@
 <!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PhantomHEN Private Host</title>
-<style>
-body {
-    background: #080c16;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    padding: 50px;
-}
-h1 {
-    color: #a78bfa;
-    font-size: 42px;
-}
-.panel {
-    background: #151b29;
-    border: 1px solid #30384a;
-    border-radius: 12px;
-    padding: 30px;
-    max-width: 600px;
-    margin: auto;
-}
-.status {
-    color: #4ade80;
-}
-</style>
-</head>
-<body>
-
-<h1>PhantomHEN</h1>
-<p>PERSONAL HOST EDITION</p>
-
-<div class="panel">
-    <h2>PlayStation 4</h2>
-    <p class="status">Host Online</p>
-    <p>Personal Homebrew Dashboard</p>
-    <p>Firmware: Not configured</p>
-</div>
-
-<p>Private Project | 2026</p>
-
-</body>
-</html>
+<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PhantomHEN Personal Host</title><style>
+*{box-sizing:border-box}body{margin:0;background:#090b13;color:#e8e7f2;font:16px Arial,sans-serif}main{max-width:900px;margin:auto;padding:32px}h1{color:#bba2ff;font-size:42px;margin:12px 0}small,dt{color:#a6a4b9}section{background:#151525;border:1px solid #39304f;border-radius:12px;padding:22px;margin:18px 0}button{background:#30234d;color:white;border:1px solid #8064bd;border-radius:8px;padding:14px;margin:6px;cursor:pointer}button:focus{outline:3px solid #bba2ff}dd{margin:6px 0 16px;overflow-wrap:break-word}pre{white-space:pre-wrap;word-wrap:break-word;background:#090b13;padding:15px}footer{color:#a6a4b9;font-size:13px}</style></head>
+<body><main><small>PERSONAL HOST / DIAGNOSTICS</small><h1>PHANTOMHEN</h1><p>PS4 / Ziel-Firmware 14.04</p><section><h2>Systemübersicht</h2><dl><dt>Firmware (manuell angegeben)</dt><dd>14.04</dd><dt>Browser</dt><dd id="browser">Nicht geprüft</dd><dt>Exploit-Modul</dt><dd>Nicht enthalten – kein Jailbreak verfügbar</dd></dl></section><section><h2>Browser-Diagnose</h2><button id="test">Diagnose starten</button><button id="full">Vollbild</button><button id="clear">Protokoll löschen</button><pre id="log" aria-live="polite">Bereit.</pre></section><footer>Öffentlich erreichbare GitHub-Pages-Webseite. Keine externen Bibliotheken oder Telemetrie. Diagnosedaten bleiben im Browser.</footer></main><script>
+(function(){var log=document.getElementById('log');function add(s){log.textContent+='\n'+s;}document.getElementById('browser').textContent=navigator.userAgent;document.getElementById('test').onclick=function(){log.textContent='JavaScript: OK';add('PlayStation 4 im User-Agent: '+(/PlayStation 4/i.test(navigator.userAgent)?'Ja':'Nein'));add('Bildschirm: '+screen.width+' x '+screen.height);add('Typed Arrays: '+(typeof Uint8Array!=='undefined'?'OK':'Nicht verfügbar'));try{var k='phantom_diag_'+new Date().getTime();localStorage.setItem(k,'ok');var ok=localStorage.getItem(k)==='ok';localStorage.removeItem(k);add('Lokaler Speicher: '+(ok?'OK':'Fehler'));}catch(e){add('Lokaler Speicher: nicht verfügbar');}add('Firmware nicht automatisch verifiziert.');};document.getElementById('clear').onclick=function(){log.textContent='Bereit.';};document.getElementById('full').onclick=function(){var el=document.documentElement;var fn=el.requestFullscreen||el.webkitRequestFullscreen||el.webkitRequestFullScreen;if(!fn){add('Vollbild nicht unterstützt.');return;}try{var p=fn.call(el);if(p&&p.catch)p.catch(function(){add('Vollbild nicht verfügbar.');});}catch(e){add('Vollbild nicht verfügbar.');}};}());
+</script></body></html>
